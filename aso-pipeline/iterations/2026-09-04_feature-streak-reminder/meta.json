@@ -1,0 +1,185 @@
+{
+  "iter_id": "2026-09-04_feature-streak-reminder",
+  "type": "feature",
+  "locale": "all",
+  "locales_all": [
+    "en-US",
+    "pt-BR",
+    "es-ES"
+  ],
+  "fields_changed": [],
+  "fields_unchanged": [
+    "name",
+    "subtitle",
+    "keywords",
+    "description",
+    "promotional_text"
+  ],
+  "approach": "single",
+  "approach_rationale": "PRIMEIRO registro de aso-pipeline do DevLingo — o app nao tinha a pasta, entao NENHUMA medicao dele era cobravel pela rotina do lab. Registro de MEDICAO de uma alavanca de RETENCAO, nao de ASO: nenhum campo de texto mudou na 1.9.0. O pipeline foi instanciado de _GambitStudio/aso/pipeline-template em 2026-09-05.",
+  "status": "live",
+  "started_at": "2026-09-04",
+  "planned_close_at": "2026-10-02",
+  "actual_closed_at": null,
+  "feature": {
+    "what": "Streak definido por dias de PRATICA (>= 1 frase aprendida), nao por abertura do app: o contador da home zera quando a corrente quebra e a extensao comemora com haptico + pulso de chama. Mais um lembrete local diario em horario escolhido pelo usuario (default 19:00), opt-in pelo card da home ou pelo toggle de Settings com primer 5.1.1(iv) de UM botao; o lembrete do dia e derrubado assim que o usuario pratica e os proximos 7 dias ficam em sinc. Instrumentacao: feature_used name=streak_extended (com value = dias), name=reminder_enabled (source home_card|settings) e name=reminder_disabled.",
+    "why": "Streak por abertura de app premia abrir e fechar; streak por pratica premia o comportamento que faz o app valer. E sem lembrete, um app de estudo de 1 minuto por dia depende de o usuario lembrar sozinho.",
+    "version": "1.9.0",
+    "commit": "01d5355"
+  },
+  "hypothesis": {
+    "if_we_change": "Amarrar o streak a dias de pratica real e oferecer um lembrete diario opt-in no horario do usuario.",
+    "then_we_expect": "Usuarios voltam pra praticar em dias consecutivos: >= 8 usuarios distintos com streak_extended em 28 dias.",
+    "because": "O evento streak_extended so dispara quando alguem aprendeu uma frase num dia seguinte ao anterior — ou seja, e retorno praticando, nao retorno abrindo. E o lembrete e o unico canal que o app tem pra puxar o usuario de volta."
+  },
+  "success_criterion": {
+    "primary_metric": "usuarios distintos com feature_used name=streak_extended em 28 dias (GA4 property 549968658)",
+    "primary_metric_rationale": "E o proxy mais direto do que a alavanca promete: cada disparo e um dia de pratica encadeado no anterior. Retencao D1/D7 por cohort seria a metrica de livro, mas com 0,8 instalacao/dia o cohort de uma semana tem n < 10 — direcional, nunca conclusao (RULES). A contagem de usuarios com streak_extended e observavel a partir do D0 porque o evento nasceu na mesma versao.",
+    "secondary_metrics": [
+      "share de novos usuarios que ligam o lembrete = users(feature_used name=reminder_enabled) / users(first_open)",
+      "feature_used name=reminder_disabled (sinal de irritacao: lembrete no horario errado ou frequente demais)",
+      "retencao D1/D7 por cohort GA4 (exige pull com scripts/analytics/ga4_pull.py — nao ha baseline em disco hoje)",
+      "downloads_per_day 0,80 (denominador: o app inteiro cabe em ~22 novos usuarios por janela)",
+      "ratings_total 2"
+    ],
+    "measurement_window": "28 dias a partir de 2026-09-04 (fecha 2026-10-02)",
+    "baseline": {
+      "streak_extended_users": null,
+      "streak_extended_note": "null porque o evento NASCEU na 1.9.0 (commit 01d5355, 2026-09-02) — nao existia antes, entao nao ha serie anterior. Zero por construcao, nao por falta de disparo.",
+      "reminder_enabled_users": null,
+      "reminder_enabled_note": "idem — feature e evento nasceram juntos na 1.9.0",
+      "ga4_property": "549968658",
+      "ga4_events_30d_ate_2026-09-01": {
+        "first_open": {
+          "count": 33,
+          "users": 33
+        },
+        "user_engagement": {
+          "count": 199,
+          "users": 34
+        },
+        "onboarding_completed": {
+          "count": 14,
+          "users": 14
+        },
+        "onboarding_step_viewed": {
+          "count": 11,
+          "users": 6
+        },
+        "paywall_shown": {
+          "count": 12,
+          "users": 11
+        },
+        "purchase_started": {
+          "count": 2,
+          "users": 2
+        },
+        "purchase_success": {
+          "count": 1,
+          "users": 1
+        },
+        "screen_view": {
+          "count": 80,
+          "users": 9
+        }
+      },
+      "ga4_source": "dashboard.json 2026-09-03T04:19:04Z (bloco ga4) + firebase.json 2026-09-03T04:21:32Z (cobertura 147,3%)",
+      "ga4_alerta_de_higiene": "No dashboard.json de 03/09 a MESMA property 549968658 e os MESMOS eventos aparecem tambem sob 'Sunrise Alarm Clock: Wake Up'. O firebase.json lista 549968658 apenas para o DevLingo e nao lista o Sunrise — logo o bloco ga4 do Sunrise no dashboard e uma atribuicao errada, e os numeros acima sao do DevLingo. Nao corrigi o dashboard (fora do escopo deste item); registrado para quem for ler o Sunrise.",
+      "downloads_per_day": 0.8,
+      "downloads_30d": 24,
+      "updates_30d": 48,
+      "downloads_source": "dashboard.json generated_at 2026-09-03T04:19:04Z (janela 2026-08-04 a 2026-09-01) — Product Type 1* INSTALACAO, 7* nunca somado (LEARNINGS #53)",
+      "revenue_usd_30d": 0.0,
+      "ratings_total": 2,
+      "ratings_by_store": {
+        "us": 0,
+        "br": 2,
+        "es": 0,
+        "mx": 0
+      },
+      "ratings_source": "ratings_history.json — 1 de 19/08 a 01/09, 2 desde 03/09 (snapshot 2026-09-05)",
+      "verdict_dashboard": "KILL",
+      "funnel_2wk_ate_2026-08-28": {
+        "impressions": 162,
+        "page_views": 6,
+        "first_downloads": 0
+      },
+      "captured_at": "2026-09-05",
+      "source_generated_at": "dashboard.json 2026-09-03T04:19:04Z + firebase.json 2026-09-03T04:21:32Z + ratings_history.json 2026-09-05"
+    },
+    "aviso_de_tamanho_de_amostra": "0,80 instalacao/dia = ~22 usuarios novos na janela de 28 dias. TODA taxa deste registro sai com o denominador ao lado e e DIRECIONAL (n < 30, RULES). O que a janela consegue responder e binario: a feature e usada por alguem, ou nao e.",
+    "targets": {
+      "conservador": {
+        "streak_extended_users": 3,
+        "note": "3 pessoas voltando pra praticar dois dias seguidos ja prova que o evento dispara em producao e que a corrente existe"
+      },
+      "bold": {
+        "streak_extended_users": 8,
+        "reminder_enabled_share": 0.4,
+        "is_official_target": true,
+        "note": "8 usuarios com streak encadeado contra ~22 novos (mais a base) e 40% dos novos ligando o lembrete — o opt-in alto e o que torna o resto possivel"
+      },
+      "aspiracional_90d": {
+        "streak_medio_dias": 3,
+        "retencao_d7": 0.15,
+        "note": "streak medio de 3 dias e D7 de 15% (piso indie); so alcancavel se o volume de instalacao tambem subir"
+      }
+    },
+    "go_no_go_threshold": "Tres desfechos no D28, cada um com acao diferente: (1) reminder_enabled alto e streak_extended ~0 -> o lembrete CHEGA e nao converte em pratica; o alvo seguinte e o conteudo da notificacao e a friccao da primeira frase, nao o lembrete. (2) reminder_enabled ~0 -> ninguem liga; o alvo e a descoberta do opt-in (card da home), nao a retencao. (3) os dois ~0 com first_open > 10 -> o problema e o valor do app, e mexer em lembrete de novo seria otimizar o degrau errado. Se o GA4 nao registrar NEM first_open na janela, o problema e de instrumentacao/bundle (LEARNINGS #56) e nada de produto pode ser concluido."
+  },
+  "cadence": {
+    "checkpoint_clock": "D0 = 2026-09-04, dia em que a 1.9.0 ficou READY_FOR_SALE (iTunes lookup us/br). O dashboard.json de 03/09 ainda registra a 1.7.0 (19/08) — desatualizado, nao usar pra datar.",
+    "checkpoints": [
+      {
+        "day": 7,
+        "date": "2026-09-11",
+        "purpose": "sinal precoce — streak_extended e reminder_enabled ja aparecem no GA4? Puxar tambem o cohort D1/D7 (ga4_pull.py) pra ter a serie de retencao que hoje nao existe em disco.",
+        "metrics_file": "metrics/2026-09-11_d07.csv"
+      },
+      {
+        "day": 14,
+        "date": "2026-09-18",
+        "purpose": "tendencia — streak_extended por usuario e share de opt-in do lembrete, sempre com users(first_open) como denominador. Olhar reminder_disabled: opt-out cedo = horario/frequencia errados.",
+        "metrics_file": "metrics/2026-09-18_d14.csv"
+      },
+      {
+        "day": 21,
+        "date": "2026-09-25",
+        "purpose": "rascunho da proxima acao, escolhida pelo par (reminder_enabled x streak_extended) conforme o go/no-go.",
+        "metrics_file": "metrics/2026-09-25_d21.csv"
+      },
+      {
+        "day": 28,
+        "date": "2026-10-02",
+        "purpose": "decision day — veredito pelo quadro de targets. Com n ~22, o resultado e DIRECIONAL e tem que ser escrito como tal. Fecha a janela de 30 dias do mandato de setembro.",
+        "metrics_file": "metrics/2026-10-02_d28.csv"
+      }
+    ],
+    "rollback_triggers": [
+      "reminder_disabled >= 50% de quem ligou (lembrete irritando mais que ajudando)",
+      "Avaliacao reclamando de notificacao (baseline: 2 avaliacoes, ambas 5 estrelas no br)"
+    ],
+    "escalation_triggers": [
+      "Opt-in de lembrete >= 60% dos novos -> o primer de UM botao (5.1.1(iv)) esta convertendo; replicar o mesmo padrao nos outros apps do lab que pedem notificacao"
+    ]
+  },
+  "research_done": false,
+  "research_files": [],
+  "deployed": true,
+  "deploy_commit": "01d5355",
+  "deploy_timestamp": "2026-09-04",
+  "live_date": "2026-09-04",
+  "live_version": "1.9.0",
+  "results": {
+    "baseline": {
+      "date": "2026-09-05",
+      "metrics_file": null,
+      "status": "baseline de loja capturado (0,8 instalacao/dia, 2 ratings); baseline de produto = zero por construcao (eventos nasceram na 1.9.0); retencao sem baseline em disco"
+    },
+    "checkpoints": [],
+    "final": null
+  },
+  "verdict": null,
+  "promoted_to_current": false,
+  "notes": "Criado 2026-09-05 pela sessao noturna (work order 2026-09-02_autonomia-30d-setembro, item i1), junto com o proprio aso-pipeline do app (instanciado do template). Nao ha iteracao de TEXTO viva no DevLingo: o app nunca rodou uma. Quando rodar, o D0 dela NAO e este."
+}
