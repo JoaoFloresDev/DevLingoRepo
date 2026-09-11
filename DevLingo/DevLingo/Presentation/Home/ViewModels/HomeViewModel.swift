@@ -1,4 +1,5 @@
 import SwiftUI
+import GambitCoreKit
 
 /// ViewModel for the Home screen — today's phrases.
 @MainActor
@@ -19,7 +20,9 @@ final class HomeViewModel: ObservableObject {
     private let progressService = ProgressService.shared
     private let storage = StorageService.shared
     private var hasLoadedOnce = false
-    private var hasTriggeredReviewThisSession = false
+
+    /// `celebrateStreak` runs a 1.2 s pop plus a 0.3 s fade-out.
+    private let streakCelebrationDuration: TimeInterval = 1.5
 
     var progress: UserProgress {
         progressService.getProgress()
@@ -105,9 +108,32 @@ final class HomeViewModel: ObservableObject {
         // First phrase of the day silences today's streak reminder.
         StreakReminderService.shared.reschedule()
 
-        if !hasTriggeredReviewThisSession {
-            hasTriggeredReviewThisSession = true
-            ReviewService.shared.requestReviewIfEligible()
+        recordDailySetCompletionIfNeeded(streakCelebrating: streakUpdate.extended)
+    }
+
+    // MARK: - Review Prompt
+
+    /// The app's aha-moment: the last of today's phrases was just marked learned — the
+    /// progress card reads N/N and the day's practice is done (no sheet, no keyboard, no
+    /// card left to go through). Counted once a day, so undoing and re-marking the last
+    /// phrase can't inflate the kit's count. The kit decides whether asking now is allowed
+    /// and waits ~1 s so the card's learned state settles first.
+    private func recordDailySetCompletionIfNeeded(streakCelebrating: Bool) {
+        guard !todayPhrases.isEmpty, completedCount == todayPhrases.count else { return }
+        if let lastCompletion = storage.getDate(forKey: StorageKeys.lastDailySetCompletedDate),
+           lastCompletion.isToday {
+            return
+        }
+        storage.setDate(Date(), forKey: StorageKeys.lastDailySetCompletedDate)
+
+        // The same tap can also extend the streak (the rest of today's set was learned on
+        // earlier days) — let the flame celebration finish before the kit's own delay.
+        let celebrationDelay = streakCelebrating ? streakCelebrationDuration : 0
+        Task {
+            if celebrationDelay > 0 {
+                try? await Task.sleep(for: .seconds(celebrationDelay))
+            }
+            ReviewService.shared.recordPositiveEvent(trigger: .dailySetCompleted)
         }
     }
 
@@ -189,4 +215,11 @@ final class HomeViewModel: ObservableObject {
         }
         return lang
     }
+}
+
+// MARK: - Review Trigger
+
+private extension ReviewTrigger {
+    /// Every phrase of today's set marked learned.
+    static let dailySetCompleted = ReviewTrigger(rawValue: "daily_set_completed")
 }

@@ -1,5 +1,5 @@
 import SwiftUI
-import StoreKit
+import GambitCoreKit
 
 /// Profile screen showing user stats and settings.
 struct ProfileView: View {
@@ -489,15 +489,10 @@ struct ProfileView: View {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
     }
 
+    /// The user asked to rate: straight to the native prompt through the kit (logged as
+    /// `review_prompt_requested`, trigger `settings`).
     private func rateApp() {
-        if let scene = UIApplication.shared.connectedScenes
-            .first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene {
-            if #available(iOS 18.0, *) {
-                AppStore.requestReview(in: scene)
-            } else {
-                SKStoreReviewController.requestReview(in: scene)
-            }
-        }
+        ReviewService.shared.promptReviewNow()
         HapticManager.success()
     }
 }

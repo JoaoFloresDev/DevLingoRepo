@@ -34,10 +34,15 @@ enum StorageKeys {
     static let streakReminderTime = "streakReminderTime"
     static let streakReminderCardDismissed = "streakReminderCardDismissed"
 
-    // MARK: - Review
+    // MARK: - Launch
+    /// App opens (LaunchCounter). The key predates the type — renaming it resets every install's count.
     static let appOpenCount = "appOpenCount"
-    static let lastReviewRequestDate = "lastReviewRequestDate"
-    static let hasRequestedReview = "hasRequestedReview"
+
+    // MARK: - Review Prompt
+    /// Day the user last finished today's phrase set — the aha-moment counts once a day.
+    static let lastDailySetCompletedDate = "lastDailySetCompletedDate"
+    /// Last request of the app's own pre-kit review prompt; only read to hand it over to GambitCoreKit.
+    static let legacyReviewRequestDate = "lastReviewRequestDate"
 
     // MARK: - Preferences
     static let showTranslations = "showTranslations"

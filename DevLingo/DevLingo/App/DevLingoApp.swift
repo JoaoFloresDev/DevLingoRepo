@@ -22,9 +22,9 @@ struct DevLingoApp: App {
     init() {
         FirebaseApp.configure()
         PhraseService.shared.loadPhrases()
-        ReviewService.shared.incrementLaunchCount()
+        LaunchCounter.shared.increment()
         configureAppearance()
-        configureRatingGate()
+        configureReviewPrompt()
         applyDebugLaunchArguments()
     }
 
@@ -43,25 +43,33 @@ struct DevLingoApp: App {
         #endif
     }
 
-    // MARK: - Rating Gate
+    // MARK: - Review Prompt
 
-    /// Pre-gate before the native prompt: happy users go to the App Store, unhappy ones
-    /// stay in the app with a feedback form (1-2 star intent never leaks to the store).
-    private func configureRatingGate() {
-        let service = RatingGateService.shared
-        service.config = RatingGateConfig(
-            questionTitle: String(localized: "rating.gate.question.title"),
-            questionSubtitle: String(localized: "rating.gate.question.subtitle"),
-            yesButton: String(localized: "rating.gate.yes"),
-            noButton: String(localized: "rating.gate.no"),
-            feedbackTitle: String(localized: "rating.gate.feedback.title"),
-            feedbackPlaceholder: String(localized: "rating.gate.feedback.placeholder"),
-            feedbackSend: String(localized: "rating.gate.feedback.send"),
-            feedbackThanks: String(localized: "rating.gate.feedback.thanks")
-        )
-        service.onEvent = { event in
-            AnalyticsService.ratingGate(event.name, trigger: event.trigger.rawValue)
+    /// The rating is asked with the native prompt only, requested by GambitCoreKit's
+    /// ReviewService right after the aha-moment (see HomeViewModel). No pre-prompt.
+    private func configureReviewPrompt() {
+        // The aha-moment (all of today's phrases learned) happens at most once a day, so
+        // two of them already mean the user came back for the value on another day.
+        ReviewService.shared.config = ReviewPromptConfig(minPositiveEvents: 2)
+        ReviewService.shared.onEvent = { event in
+            AnalyticsService.reviewPromptRequested(trigger: event.trigger.rawValue)
         }
+        handOverLegacyReviewDate()
+    }
+
+    /// Before the kit, the app requested reviews on its own and stamped the date in the
+    /// App Group defaults. The kit folds legacy request dates into its 90-day cooldown once,
+    /// reading `gck.review.lastRequest` from standard defaults on its first positive event —
+    /// put ours there first, or someone asked last month is asked again at the first aha-moment.
+    private func handOverLegacyReviewDate() {
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: "gck.review.legacyMigrated"),
+              let legacyDate = StorageService.shared.getDate(forKey: StorageKeys.legacyReviewRequestDate)
+        else { return }
+        if let kitDate = defaults.object(forKey: "gck.review.lastRequest") as? Date, kitDate >= legacyDate {
+            return
+        }
+        defaults.set(legacyDate, forKey: "gck.review.lastRequest")
     }
 
     // MARK: - Body
@@ -76,7 +84,6 @@ struct DevLingoApp: App {
                 }
             }
             .preferredColorScheme(appearanceMode.colorScheme)
-            .ratingGate(accent: AppColors.primary)
             .onOpenURL { url in
                 AppRouter.shared.handle(url: url)
             }
@@ -111,7 +118,7 @@ struct DevLingoApp: App {
     private func evaluateLaunchPaywall() {
         guard FeatureFlags.premiumEnabled,
               hasCompletedOnboarding,
-              ReviewService.shared.launchCount() >= AppConstants.launchPaywallThreshold else { return }
+              LaunchCounter.shared.count >= AppConstants.launchPaywallThreshold else { return }
 
         // Give StoreKit a beat to resolve entitlements before deciding (avoids flashing
         // the paywall to a subscriber whose isPremium hasn't loaded yet on cold launch).

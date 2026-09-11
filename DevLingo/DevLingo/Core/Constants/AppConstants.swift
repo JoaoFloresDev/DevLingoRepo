@@ -28,9 +28,6 @@ enum AppConstants {
     static let termsOfUseURL = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 
     // MARK: - Defaults
-    static let reviewMinimumLaunches = 5
-    static let reviewCooldownDays = 60
-
     /// From this app-open count onward, non-pro users see the paywall on launch.
     static let launchPaywallThreshold = 10
 
