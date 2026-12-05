@@ -9,7 +9,7 @@
 /* Begin PBXBuildFile section */
 		0496A91906A24EC7E188EB1D /* DailyPhraseSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B87A22B6EB3BB7FFA14CA1 /* DailyPhraseSet.swift */; };
 		077F71F6E5277F7AD65A2CBD /* PurchaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EED7147D9BF646D4A64A3887 /* PurchaseService.swift */; };
-		099EC0C99DCE544823E09CDC /* GambitCoreKit in Frameworks */ = {isa = PBXBuildFile; productRef = EA04B369BC26AA06FC5BD2F5 /* GambitCoreKit */; };
+		099EC0C99DCE544823E09CDC /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 9B7AE2B2FE21331EB7C3C4C8 /* FirebaseCrashlytics */; };
 		0D58BE2C2C5988560D63C77D /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52120C89B81974B01228917C /* HomeView.swift */; };
 		1014F2B3882447731AF4F719 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = F017AF78074B47556ECD8C42 /* AppConstants.swift */; };
 		140E354D4F10D361D62339CD /* DifficultyBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C7170A664AF0E34FE862D55 /* DifficultyBadge.swift */; };
@@ -23,6 +23,7 @@
 		33D5DF060F2B74DDA531FB73 /* SpeechManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95BAB69303026277CB0E5C93 /* SpeechManager.swift */; };
 		37E6517CDC0F59EDC8F2C991 /* PhraseDifficulty.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF3F5BF040CC318B04F754D9 /* PhraseDifficulty.swift */; };
 		3DD2598DDBAFEA1EC35A72C5 /* NotificationSettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83674E377AD46C484DBB3B61 /* NotificationSettingsSheet.swift */; };
+		3FE35310DBC45239EBF7320A /* GambitCoreKit in Frameworks */ = {isa = PBXBuildFile; productRef = EA04B369BC26AA06FC5BD2F5 /* GambitCoreKit */; };
 		402EA7DE001EC518B9D7E81D /* MockDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0092AD7F8401FB8157F6618A /* MockDataProvider.swift */; };
 		474B6D9DB18630AC6955DC80 /* HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A7356707C1C959BF1457F12 /* HapticManager.swift */; };
 		4D15503CD50E85A5FBB6FDCE /* HistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A0B5C00CB0147610309037F /* HistoryViewModel.swift */; };
@@ -220,7 +221,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				AB469089319BBD6C2719291C /* FirebaseAnalytics in Frameworks */,
-				099EC0C99DCE544823E09CDC /* GambitCoreKit in Frameworks */,
+				099EC0C99DCE544823E09CDC /* FirebaseCrashlytics in Frameworks */,
+				3FE35310DBC45239EBF7320A /* GambitCoreKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -669,6 +671,7 @@
 				BCCE616290531DFCC0C7B2BC /* Resources */,
 				D6C2C3BCB4D8502B220D2BE9 /* Frameworks */,
 				AB986CC2B25A87A66C62EAEE /* Embed Foundation Extensions */,
+				1513822922FF21BD031488B8 /* Crashlytics — upload dSYMs */,
 			);
 			buildRules = (
 			);
@@ -678,6 +681,7 @@
 			name = DevLingo;
 			packageProductDependencies = (
 				2EA126DE93743B181DA2CF09 /* FirebaseAnalytics */,
+				9B7AE2B2FE21331EB7C3C4C8 /* FirebaseCrashlytics */,
 				EA04B369BC26AA06FC5BD2F5 /* GambitCoreKit */,
 			);
 			productName = DevLingo;
@@ -783,6 +787,30 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		1513822922FF21BD031488B8 /* Crashlytics — upload dSYMs */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${TARGET_NAME}",
+				"$(SRCROOT)/$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Crashlytics — upload dSYMs";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "[ \"$CONFIGURATION\" = \"Release\" ] || exit 0\nRUN=\"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\n[ -x \"$RUN\" ] || exit 0\n\"$RUN\" -gsp \"${SRCROOT}/DevLingo/Resources/GoogleService-Info.plist\" -p ios\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		011715980F7B0E4C8BCF1C36 /* Sources */ = {
@@ -992,6 +1020,7 @@
 				CODE_SIGN_ENTITLEMENTS = DevLingo/DevLingo.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = DevLingo/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1211,16 +1240,16 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 11.0.0;
+				kind = exactVersion;
+				version = 11.15.0;
 			};
 		};
 		DA5FD0443909FC4EE89E5193 /* XCRemoteSwiftPackageReference "GambitCoreKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/JoaoFloresDev/GambitCoreKit.git";
 			requirement = {
-				branch = main;
-				kind = branch;
+				kind = revision;
+				revision = 109399c43c538cf102461bf1c88ea5b476af5daf;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -1230,6 +1259,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 613B0217CB2B5F361EF1764A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseAnalytics;
+		};
+		9B7AE2B2FE21331EB7C3C4C8 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 613B0217CB2B5F361EF1764A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
 		};
 		EA04B369BC26AA06FC5BD2F5 /* GambitCoreKit */ = {
 			isa = XCSwiftPackageProductDependency;

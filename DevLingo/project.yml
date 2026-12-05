@@ -15,10 +15,13 @@ settings:
 packages:
   Firebase:
     url: https://github.com/firebase/firebase-ios-sdk.git
-    from: "11.0.0"
+    # Pinned to the version 1.9.0 (14) already resolved for Analytics; Crashlytics must match (LEARNINGS #90).
+    exactVersion: "11.15.0"
   GambitCoreKit:
     url: https://github.com/JoaoFloresDev/GambitCoreKit.git
-    branch: main
+    # Pinned to the kit revision 1.9.0 (14) was built with (main on 2026-09-02): main dropped RatingGate on
+    # 2026-09-11 (0e95ebd), so this tree no longer compiles against main. Removing the pre-prompt is a separate change.
+    revision: 109399c43c538cf102461bf1c88ea5b476af5daf
 
 schemes:
   DevLingo:
@@ -49,6 +52,20 @@ targets:
         CODE_SIGN_STYLE: Automatic
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: false
+      configs:
+        Release:
+          DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+    postBuildScripts:
+      - name: Crashlytics — upload dSYMs
+        script: |
+          [ "$CONFIGURATION" = "Release" ] || exit 0
+          RUN="${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run"
+          [ -x "$RUN" ] || exit 0
+          "$RUN" -gsp "${SRCROOT}/DevLingo/Resources/GoogleService-Info.plist" -p ios
+        inputFiles:
+          - ${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${TARGET_NAME}
+          - $(SRCROOT)/$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)
+        basedOnDependencyAnalysis: false
     entitlements:
       path: DevLingo/DevLingo.entitlements
       properties:
@@ -59,6 +76,8 @@ targets:
         embed: true
       - package: Firebase
         product: FirebaseAnalytics
+      - package: Firebase
+        product: FirebaseCrashlytics
       - package: GambitCoreKit
         product: GambitCoreKit
 

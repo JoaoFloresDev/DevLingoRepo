@@ -1,5 +1,6 @@
 import SwiftUI
 import FirebaseCore
+import FirebaseCrashlytics
 import GambitCoreKit
 
 @main
@@ -21,6 +22,8 @@ struct DevLingoApp: App {
 
     init() {
         FirebaseApp.configure()
+        // Explicit reference: keeps FirebaseCrashlytics linked (no other call site) and installs the crash handler at launch.
+        _ = Crashlytics.crashlytics()
         PhraseService.shared.loadPhrases()
         ReviewService.shared.incrementLaunchCount()
         configureAppearance()
