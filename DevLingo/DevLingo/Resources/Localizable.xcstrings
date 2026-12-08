@@ -1909,84 +1909,166 @@
         }
       }
     },
-    "onboarding.hide_translations": {
+    "onboarding.benefit.phrases.subtitle": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Übersetzungen ausblenden"
+            "value": "Echte Sätze für Standups, Code-Reviews, Pull-Requests und Slack — jeden Tag neue."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hide translations"
+            "value": "Real phrases for standups, code reviews, pull requests and Slack — new ones every day."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ocultar traducciones"
+            "value": "Frases reales para dailies, code reviews, pull requests y Slack — nuevas cada día."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Masquer les traductions"
+            "value": "De vraies phrases pour les stand-ups, code reviews, pull requests et Slack — des nouvelles chaque jour."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nascondi traduzioni"
+            "value": "Frasi reali per standup, code review, pull request e Slack — nuove ogni giorno."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ocultar traduções"
+            "value": "Frases reais pra daily, code review, pull request e Slack — novas todo dia."
           }
         }
       }
     },
-    "onboarding.hide_translations_desc": {
+    "onboarding.benefit.phrases.title": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ich kann etwas Englisch, lass mich erst versuchen"
+            "value": "Englisch für deinen Dev-Alltag"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "I know some English, let me try first"
+            "value": "English for your dev day"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sé algo de inglés, déjame intentar primero"
+            "value": "Inglés para tu día a día de dev"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je connais un peu d'anglais, laissez-moi essayer d'abord"
+            "value": "L'anglais de votre quotidien de dev"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Conosco un po' di inglese, fammi provare prima"
+            "value": "L'inglese della tua giornata da dev"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sei um pouco de inglês, deixe-me tentar primeiro"
+            "value": "Inglês pro seu dia a dia de dev"
+          }
+        }
+      }
+    },
+    "onboarding.benefit.practice.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hör dir die Aussprache an, sieh die Übersetzung in deiner Sprache und markiere jeden Satz als gelernt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen to the pronunciation, see the translation in your language and mark each phrase as learned."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escucha la pronunciación, mira la traducción en tu idioma y marca cada frase como aprendida."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écoutez la prononciation, lisez la traduction dans votre langue et marquez chaque phrase comme apprise."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascolta la pronuncia, leggi la traduzione nella tua lingua e segna ogni frase come imparata."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouça a pronúncia, veja a tradução no seu idioma e marque cada frase como aprendida."
+          }
+        }
+      }
+    },
+    "onboarding.benefit.practice.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hören. Verstehen. Lernen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hear it. Read it. Learn it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escucha. Entiende. Aprende."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écoutez. Comprenez. Retenez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascolta. Capisci. Impara."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouça. Entenda. Aprenda."
           }
         }
       }
@@ -2155,211 +2237,6 @@
         }
       }
     },
-    "onboarding.phrases_per_day": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Benachrichtigungen pro Tag"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifications per day"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notificaciones por día"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifications par jour"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifiche al giorno"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notificações por dia"
-          }
-        }
-      }
-    },
-    "onboarding.select_language": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Was ist deine Muttersprache?"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What's your native language?"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Cuál es tu lengua nativa?"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quelle est votre langue maternelle ?"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Qual è la tua lingua madre?"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Qual sua língua nativa?"
-          }
-        }
-      }
-    },
-    "onboarding.select_language_subtitle": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wir zeigen Übersetzungen in deiner Sprache"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We'll show translations in your language"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Te mostraremos traducciones en tu idioma"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nous afficherons les traductions dans votre langue"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ti mostreremo le traduzioni nella tua lingua"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostraremos traduções no seu idioma"
-          }
-        }
-      }
-    },
-    "onboarding.show_translations": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Übersetzungen anzeigen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show translations"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostrar traducciones"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher les traductions"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostra traduzioni"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostrar traduções"
-          }
-        }
-      }
-    },
-    "onboarding.show_translations_desc": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ich bin Anfänger, zeig mir Übersetzungen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I'm a beginner, show me translations"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Soy principiante, muéstrame traducciones"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je suis débutant, montrez-moi les traductions"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sono un principiante, mostrami le traduzioni"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sou iniciante, mostre-me traduções"
-          }
-        }
-      }
-    },
     "onboarding.start": {
       "extractionState": "manual",
       "localizations": {
@@ -2397,88 +2274,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Começar a Aprender"
-          }
-        }
-      }
-    },
-    "onboarding.translation_subtitle": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wähle, ob du Übersetzungen sehen möchtest. Du kannst dies später ändern."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose if you want to see translations. You can change this later."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elige si quieres ver traducciones. Puedes cambiar esto después."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez si vous souhaitez voir les traductions. Vous pourrez changer cela plus tard."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scegli se vuoi vedere le traduzioni. Puoi cambiare questa impostazione in seguito."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escolha se deseja ver traduções. Você pode mudar isso depois."
-          }
-        }
-      }
-    },
-    "onboarding.translation_title": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Übersetzungen"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Translations"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Traducciones"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Traductions"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Traduzioni"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Traduções"
           }
         }
       }

@@ -12,6 +12,7 @@ final class HomeViewModel: ObservableObject {
     @Published var showTranslations: Bool
     @Published var streakJustExtended = false
     @Published var showReminderCard = false
+    @Published var showNotificationsPrimer = false
 
     // MARK: - Properties
 
@@ -109,6 +110,41 @@ final class HomeViewModel: ObservableObject {
             hasTriggeredReviewThisSession = true
             ReviewService.shared.requestReviewIfEligible()
         }
+
+        offerNotificationsAfterFirstLearned()
+    }
+
+    // MARK: - Phrase Notifications (in-context permission)
+
+    /// First learned phrase = the moment the notification ask makes sense: the user just did
+    /// exactly what the notifications bring. Shown once, and only while iOS has never asked
+    /// (users who already answered — old onboarding, streak card, Profile — never see it).
+    private func offerNotificationsAfterFirstLearned() {
+        guard !storage.getBool(forKey: StorageKeys.phraseNotificationsPrimerShown) else { return }
+        storage.setBool(true, forKey: StorageKeys.phraseNotificationsPrimerShown)
+
+        Task { [weak self] in
+            let status = await NotificationService.shared.authorizationStatus()
+            guard status == .notDetermined else { return }
+            // Let the "learned" feedback land before the sheet rises.
+            try? await Task.sleep(nanoseconds: 900_000_000)
+            AnalyticsService.feature("phrase_notifications_primer_shown", source: "first_learned")
+            self?.showNotificationsPrimer = true
+        }
+    }
+
+    /// Permission granted in the primer → phrase notifications on, at the saved count (default 2).
+    func notificationsPermissionResolved(granted: Bool) {
+        storage.setBool(granted, forKey: StorageKeys.notificationsEnabled)
+        guard granted else { return }
+        let count = max(1, storage.getInt(forKey: StorageKeys.phraseNotificationsCount))
+        NotificationService.shared.schedulePhraseNotifications(
+            phrases: todayPhrases,
+            language: userLanguage,
+            count: count
+        )
+        // The streak card can now enable straight away (permission already granted).
+        refreshReminderCard()
     }
 
     // MARK: - Streak
@@ -132,7 +168,10 @@ final class HomeViewModel: ObservableObject {
 
     func refreshReminderCard() {
         let reminder = StreakReminderService.shared
-        showReminderCard = !reminder.isEnabled && !reminder.isCardDismissed
+        // Not before the first learned phrase: on first landing the job is to learn, and
+        // the first notification ask is the in-context primer after that first phrase.
+        let hasLearnedOnce = progressService.totalPhrasesLearned > 0
+        showReminderCard = hasLearnedOnce && !reminder.isEnabled && !reminder.isCardDismissed
     }
 
     func dismissReminderCard() {
@@ -185,7 +224,7 @@ final class HomeViewModel: ObservableObject {
     var userLanguage: UserLanguage {
         guard let code = storage.getString(forKey: StorageKeys.selectedLanguage),
               let lang = UserLanguage(rawValue: code) else {
-            return .ptBR
+            return .deviceDefault
         }
         return lang
     }

@@ -56,6 +56,13 @@ struct HomeView: View {
             .presentationDetents([.medium])
             .presentationDragIndicator(.visible)
         }
+        .sheet(isPresented: $viewModel.showNotificationsPrimer) {
+            PhraseNotificationsPrimerSheet { granted in
+                viewModel.notificationsPermissionResolved(granted: granted)
+            }
+            .presentationDetents([.medium])
+            .presentationDragIndicator(.visible)
+        }
         .alert(String(localized: "reminder.denied.title"), isPresented: $showReminderDeniedAlert) {
             Button(String(localized: "reminder.denied.settings")) {
                 if let url = URL(string: UIApplication.openSettingsURLString) {

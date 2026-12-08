@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Onboarding flow — 3 steps.
+/// Onboarding flow — 2 benefit screens, no questions. The closable paywall slides in
+/// after it (`DevLingoApp.presentPostOnboardingPaywall`), never as a step of the marker.
 struct OnboardingView: View {
     // MARK: - Properties
 
@@ -15,24 +16,21 @@ struct OnboardingView: View {
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {
-                // Progress dots
                 progressDots
                     .padding(.top, AppSpacing.xl)
 
-                // Content
                 TabView(selection: $viewModel.currentPage) {
-                    languagePage.tag(0)
-                    translationPage.tag(1)
-                    notificationPage.tag(2)
+                    ForEach(viewModel.pages) { page in
+                        pageView(page).tag(page.rawValue)
+                    }
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
                 .animation(.spring(response: 0.35, dampingFraction: 0.85), value: viewModel.currentPage)
-                .onAppear { AnalyticsService.onboardingStepViewed(step: viewModel.currentPage + 1) }
-                .onChange(of: viewModel.currentPage) { _, page in
-                    AnalyticsService.onboardingStepViewed(step: page + 1)
+                .onAppear { viewModel.logStepViewed() }
+                .onChange(of: viewModel.currentPage) { _, _ in
+                    viewModel.logStepViewed()
                 }
 
-                // Bottom button
                 bottomButton
                     .padding(.horizontal, AppSpacing.screenPadding)
                     .padding(.bottom, AppSpacing.xxl)
@@ -53,211 +51,152 @@ struct OnboardingView: View {
         }
     }
 
-    // MARK: - Page 1: Language Selection
+    // MARK: - Pages
 
-    private var languagePage: some View {
+    @ViewBuilder
+    private func pageView(_ page: OnboardingViewModel.Page) -> some View {
+        switch page {
+        case .phrases:
+            benefitPage(
+                icon: "chevron.left.forwardslash.chevron.right",
+                title: String(localized: "onboarding.benefit.phrases.title"),
+                subtitle: String(localized: "onboarding.benefit.phrases.subtitle")
+            ) {
+                categoryGrid
+            }
+        case .practice:
+            benefitPage(
+                icon: "speaker.wave.2.fill",
+                title: String(localized: "onboarding.benefit.practice.title"),
+                subtitle: String(localized: "onboarding.benefit.practice.subtitle")
+            ) {
+                samplePhraseCard
+            }
+        }
+    }
+
+    private func benefitPage<Visual: View>(
+        icon: String,
+        title: String,
+        subtitle: String,
+        @ViewBuilder visual: () -> Visual
+    ) -> some View {
         VStack(spacing: AppSpacing.xl) {
-            Spacer()
+            Spacer(minLength: AppSpacing.lg)
 
-            Image(systemName: "globe")
-                .font(.system(size: 60))
+            Image(systemName: icon)
+                .font(.system(size: 52, weight: .semibold))
                 .foregroundStyle(AppColors.primary)
-                .symbolEffect(.pulse.wholeSymbol, options: .repeating)
 
-            Text(String(localized: "onboarding.select_language"))
-                .font(AppFonts.title)
-                .foregroundStyle(AppColors.textPrimary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, AppSpacing.screenPadding)
-
-            Text(String(localized: "onboarding.select_language_subtitle"))
-                .font(AppFonts.subheadline)
-                .foregroundStyle(AppColors.textSecondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, AppSpacing.screenPadding)
-
-            // Language list
-            ScrollView(.vertical, showsIndicators: false) {
-                VStack(spacing: AppSpacing.md) {
-                    ForEach(UserLanguage.allCases) { language in
-                        Button {
-                            viewModel.selectedLanguage = language
-                            HapticManager.selection()
-                        } label: {
-                            HStack(spacing: AppSpacing.lg) {
-                                Text(language.flag)
-                                    .font(.system(size: 32))
-
-                                Text(language.nativeName)
-                                    .font(.system(size: 20, weight: .medium))
-                                    .foregroundStyle(AppColors.textPrimary)
-
-                                Spacer()
-
-                                if viewModel.selectedLanguage == language {
-                                    Image(systemName: "checkmark.circle.fill")
-                                        .font(.system(size: 24))
-                                        .foregroundStyle(AppColors.primary)
-                                }
-                            }
-                            .padding(.horizontal, AppSpacing.lg)
-                            .padding(.vertical, AppSpacing.lg)
-                            .background(
-                                viewModel.selectedLanguage == language
-                                ? AppColors.primary.opacity(0.2)
-                                : AppColors.surface
-                            )
-                            .clipShape(RoundedRectangle(cornerRadius: AppSpacing.cornerRadiusLarge))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: AppSpacing.cornerRadiusLarge)
-                                    .strokeBorder(
-                                        viewModel.selectedLanguage == language
-                                        ? AppColors.primary : Color.clear,
-                                        lineWidth: 2
-                                    )
-                            )
-                        }
-                    }
-                }
-                .padding(.horizontal, AppSpacing.screenPadding)
-            }
-
-            Spacer()
-        }
-    }
-
-    // MARK: - Page 2: Translation Preference
-
-    private var translationPage: some View {
-        VStack(spacing: AppSpacing.xl) {
-            Spacer()
-
-            Image(systemName: "text.bubble.fill")
-                .font(.system(size: 60))
-                .foregroundStyle(AppColors.secondary)
-
-            Text(String(localized: "onboarding.translation_title"))
-                .font(AppFonts.title)
-                .foregroundStyle(AppColors.textPrimary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, AppSpacing.screenPadding)
-
-            Text(String(localized: "onboarding.translation_subtitle"))
-                .font(AppFonts.subheadline)
-                .foregroundStyle(AppColors.textSecondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, AppSpacing.screenPadding)
-
-            VStack(spacing: AppSpacing.lg) {
-                Button {
-                    viewModel.showTranslations = true
-                    HapticManager.selection()
-                } label: {
-                    optionCard(
-                        icon: "eye.fill",
-                        title: String(localized: "onboarding.show_translations"),
-                        subtitle: String(localized: "onboarding.show_translations_desc"),
-                        isSelected: viewModel.showTranslations
-                    )
-                }
-
-                Button {
-                    viewModel.showTranslations = false
-                    HapticManager.selection()
-                } label: {
-                    optionCard(
-                        icon: "eye.slash.fill",
-                        title: String(localized: "onboarding.hide_translations"),
-                        subtitle: String(localized: "onboarding.hide_translations_desc"),
-                        isSelected: !viewModel.showTranslations
-                    )
-                }
-            }
-            .padding(.horizontal, AppSpacing.screenPadding)
-
-            Spacer()
-        }
-    }
-
-    // MARK: - Page 3: Notifications
-
-    private var notificationPage: some View {
-        VStack(spacing: AppSpacing.xl) {
-            Spacer()
-
-            Image(systemName: "bell.badge.fill")
-                .font(.system(size: 60))
-                .foregroundStyle(AppColors.accent)
-
-            Text(String(localized: "onboarding.notifications_title"))
-                .font(AppFonts.title)
-                .foregroundStyle(AppColors.textPrimary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, AppSpacing.screenPadding)
-
-            Text(String(localized: "onboarding.notifications_subtitle"))
-                .font(AppFonts.subheadline)
-                .foregroundStyle(AppColors.textSecondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, AppSpacing.screenPadding)
-
-            // Count selector
             VStack(spacing: AppSpacing.md) {
-                Text(String(localized: "onboarding.phrases_per_day"))
-                    .font(AppFonts.headline)
+                Text(title)
+                    .font(AppFonts.title)
                     .foregroundStyle(AppColors.textPrimary)
-
-                HStack(spacing: AppSpacing.lg) {
-                    ForEach(1...4, id: \.self) { count in
-                        Button {
-                            viewModel.notificationCount = count
-                            HapticManager.selection()
-                        } label: {
-                            VStack(spacing: AppSpacing.xs) {
-                                Text("\(count)")
-                                    .font(AppFonts.statNumber)
-                                    .foregroundStyle(
-                                        viewModel.notificationCount == count
-                                        ? .white : AppColors.textSecondary
-                                    )
-                            }
-                            .frame(width: 56, height: 56)
-                            .background(
-                                viewModel.notificationCount == count
-                                ? AppColors.primary : AppColors.surface
-                            )
-                            .clipShape(RoundedRectangle(cornerRadius: AppSpacing.cornerRadius))
-                        }
-                    }
-                }
-
-                Text(String(localized: "onboarding.notifications_spread"))
-                    .font(AppFonts.caption)
-                    .foregroundStyle(AppColors.textTertiary)
                     .multilineTextAlignment(.center)
+
+                Text(subtitle)
+                    .font(AppFonts.callout)
+                    .foregroundStyle(AppColors.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, AppSpacing.screenPadding)
 
-            Spacer()
+            visual()
+                .padding(.horizontal, AppSpacing.screenPadding)
+
+            Spacer(minLength: AppSpacing.lg)
         }
+    }
+
+    // MARK: - Visuals
+
+    /// The situations the phrases cover — real categories of the app.
+    private var categoryGrid: some View {
+        let categories: [PhraseCategory] = [.standup, .codeReview, .pullRequests, .slack]
+        return LazyVGrid(
+            columns: [GridItem(.flexible(), spacing: AppSpacing.md), GridItem(.flexible(), spacing: AppSpacing.md)],
+            spacing: AppSpacing.md
+        ) {
+            ForEach(categories) { category in
+                HStack(spacing: AppSpacing.sm) {
+                    Image(systemName: category.icon)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(category.color)
+                        .frame(width: 22)
+                    Text(category.label)
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundStyle(AppColors.textPrimary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, AppSpacing.md)
+                .padding(.vertical, AppSpacing.md)
+                .background(AppColors.surface)
+                .clipShape(RoundedRectangle(cornerRadius: AppSpacing.cornerRadius))
+            }
+        }
+    }
+
+    /// A real phrase as it appears in the app: English, translation, listen + learned.
+    @ViewBuilder
+    private var samplePhraseCard: some View {
+        if let phrase = viewModel.samplePhrase {
+            VStack(alignment: .leading, spacing: AppSpacing.md) {
+                Text(phrase.english)
+                    .font(AppFonts.phraseEnglish)
+                    .foregroundStyle(AppColors.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Text(phrase.translation(for: viewModel.language))
+                    .font(AppFonts.phraseTranslation)
+                    .foregroundStyle(AppColors.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                HStack(spacing: AppSpacing.sm) {
+                    sampleChip(icon: "speaker.wave.2.fill", label: String(localized: "phrase.listen"), tint: AppColors.primary)
+                    sampleChip(icon: "checkmark.circle.fill", label: String(localized: "phrase.learned"), tint: AppColors.secondary)
+                    Spacer(minLength: 0)
+                }
+            }
+            .padding(AppSpacing.lg)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(AppColors.surface)
+            .clipShape(RoundedRectangle(cornerRadius: AppSpacing.cornerRadiusLarge))
+            .accessibilityElement(children: .combine)
+        }
+    }
+
+    private func sampleChip(icon: String, label: String, tint: Color) -> some View {
+        HStack(spacing: AppSpacing.xs) {
+            Image(systemName: icon)
+            Text(label)
+        }
+        .font(.system(size: 14, weight: .semibold))
+        .foregroundStyle(tint)
+        .padding(.horizontal, AppSpacing.md)
+        .padding(.vertical, AppSpacing.sm)
+        .background(tint.opacity(0.15))
+        .clipShape(Capsule())
     }
 
     // MARK: - Bottom Button
 
     private var bottomButton: some View {
         Button {
-            if viewModel.currentPage < viewModel.totalPages - 1 {
-                viewModel.nextPage()
-            } else {
+            if viewModel.isLastPage {
                 viewModel.completeOnboarding()
                 withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
                     hasCompletedOnboarding = true
                 }
+            } else {
+                viewModel.nextPage()
             }
         } label: {
-            Text(viewModel.currentPage < viewModel.totalPages - 1
-                 ? String(localized: "onboarding.next")
-                 : String(localized: "onboarding.start"))
+            Text(viewModel.isLastPage
+                 ? String(localized: "onboarding.start")
+                 : String(localized: "onboarding.next"))
                 .font(AppFonts.headline)
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
@@ -265,40 +204,7 @@ struct OnboardingView: View {
                 .background(AppColors.primary)
                 .clipShape(RoundedRectangle(cornerRadius: AppSpacing.cornerRadiusLarge))
         }
+        .accessibilityIdentifier("onboarding.primary")
         .pressAnimation()
-    }
-
-    // MARK: - Option Card
-
-    private func optionCard(icon: String, title: String, subtitle: String, isSelected: Bool) -> some View {
-        HStack(spacing: AppSpacing.lg) {
-            Image(systemName: icon)
-                .font(.system(size: 24))
-                .foregroundStyle(isSelected ? AppColors.primary : AppColors.textTertiary)
-                .frame(width: 40)
-
-            VStack(alignment: .leading, spacing: AppSpacing.xxs) {
-                Text(title)
-                    .font(AppFonts.headline)
-                    .foregroundStyle(AppColors.textPrimary)
-
-                Text(subtitle)
-                    .font(AppFonts.caption)
-                    .foregroundStyle(AppColors.textSecondary)
-            }
-
-            Spacer()
-
-            Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                .foregroundStyle(isSelected ? AppColors.primary : AppColors.textTertiary)
-                .font(.system(size: 22))
-        }
-        .padding(AppSpacing.lg)
-        .background(isSelected ? AppColors.primary.opacity(0.1) : AppColors.surface)
-        .clipShape(RoundedRectangle(cornerRadius: AppSpacing.cornerRadiusLarge))
-        .overlay(
-            RoundedRectangle(cornerRadius: AppSpacing.cornerRadiusLarge)
-                .strokeBorder(isSelected ? AppColors.primary : Color.clear, lineWidth: 2)
-        )
     }
 }

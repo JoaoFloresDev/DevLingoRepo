@@ -15,6 +15,7 @@
 		140E354D4F10D361D62339CD /* DifficultyBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C7170A664AF0E34FE862D55 /* DifficultyBadge.swift */; };
 		143F4F4FAF665A7444CDEA6C /* DevLingoWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CF0FB1BC5F83AE8602E0CB9 /* DevLingoWidget.swift */; };
 		1E207427BE01DDDF4ECD8EEF /* phrases_standup.json in Resources */ = {isa = PBXBuildFile; fileRef = 32CBC9A7BAB476BF19087D3B /* phrases_standup.json */; };
+		1E24C5DBDBC55DC16942830D /* PhraseNotificationsPrimerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67AB6D4D7CA5D3659BBF7A77 /* PhraseNotificationsPrimerSheet.swift */; };
 		22734947907DE28340C1978F /* StreakReminderPrimerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AD9EE973A514338D1AC8D06 /* StreakReminderPrimerSheet.swift */; };
 		2397052A730A189D9BF8B6E3 /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F0069757E7F24B820107B6B /* AnalyticsService.swift */; };
 		254711F5279CDA80DCD3F2E3 /* DevLingoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8B8C61D25ED52F1C92F3A5 /* DevLingoApp.swift */; };
@@ -166,6 +167,7 @@
 		59220CEA29DA3B7BED5D7B51 /* PhraseCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseCategory.swift; sourceTree = "<group>"; };
 		630C485ACCD634FA390AB3A0 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		65E1CFAAF95F9F899FEFE08A /* phrases_documentation.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = phrases_documentation.json; sourceTree = "<group>"; };
+		67AB6D4D7CA5D3659BBF7A77 /* PhraseNotificationsPrimerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseNotificationsPrimerSheet.swift; sourceTree = "<group>"; };
 		6A0B5C00CB0147610309037F /* HistoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryViewModel.swift; sourceTree = "<group>"; };
 		6A7356707C1C959BF1457F12 /* HapticManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticManager.swift; sourceTree = "<group>"; };
 		6AE5C6F57AF23C1876AA5DC0 /* phrases_polite.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = phrases_polite.json; sourceTree = "<group>"; };
@@ -493,6 +495,7 @@
 			isa = PBXGroup;
 			children = (
 				9C7170A664AF0E34FE862D55 /* DifficultyBadge.swift */,
+				67AB6D4D7CA5D3659BBF7A77 /* PhraseNotificationsPrimerSheet.swift */,
 				7AD9EE973A514338D1AC8D06 /* StreakReminderPrimerSheet.swift */,
 			);
 			path = Components;
@@ -862,6 +865,7 @@
 				4FEA1BE899A0BE3795742C54 /* PhraseCategory.swift in Sources */,
 				37E6517CDC0F59EDC8F2C991 /* PhraseDifficulty.swift in Sources */,
 				6E5C1B7A455C6F65B48FF84F /* PhraseListSheet.swift in Sources */,
+				1E24C5DBDBC55DC16942830D /* PhraseNotificationsPrimerSheet.swift in Sources */,
 				C570AD0E0B6A712943FB8F2C /* PhraseService.swift in Sources */,
 				7FFC6BDA1118437270FE2F8C /* ProfileView.swift in Sources */,
 				7C02828AB396281648C5BABE /* ProfileViewModel.swift in Sources */,

@@ -10,6 +10,24 @@ enum UserLanguage: String, Codable, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    /// Translation language picked from the device languages (first supported one in
+    /// `Locale.preferredLanguages`), falling back to pt-BR. Replaces the old onboarding
+    /// question; the user can still change it in Profile.
+    static var deviceDefault: UserLanguage {
+        for identifier in Locale.preferredLanguages {
+            let code = Locale(identifier: identifier).language.languageCode?.identifier ?? ""
+            switch code {
+            case "pt": return .ptBR
+            case "es": return .es
+            case "fr": return .fr
+            case "de": return .de
+            case "it": return .it
+            default: continue
+            }
+        }
+        return .ptBR
+    }
+
     /// BCP 47 language code for translations.
     var code: String { rawValue }
 

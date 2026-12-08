@@ -9,12 +9,9 @@ enum AnalyticsService {
     // MARK: - Onboarding
 
     /// Onboarding finished (last step persisted `hasCompletedOnboarding`).
-    static func onboardingCompleted(language: String, notificationsEnabled: Bool, notificationCount: Int) {
-        log("onboarding_completed", [
-            "language": language,
-            "notifications": notificationsEnabled ? "true" : "false",
-            "notification_count": notificationCount
-        ])
+    /// `language` = translation language detected from the device (no question since 12/2026).
+    static func onboardingCompleted(language: String) {
+        log("onboarding_completed", ["language": language])
     }
 
     // MARK: - Monetization Funnel
@@ -114,8 +111,10 @@ enum AnalyticsService {
     }
 
     /// Each onboarding page appeared — shows exactly where people drop out.
-    static func onboardingStepViewed(step: Int) {
-        log("onboarding_step_viewed", ["step": step])
+    /// `stepID`: phrases / listen / library — stable across reorders (3 benefit screens
+    /// since 12/2026; the old 3 question steps are gone).
+    static func onboardingStepViewed(step: Int, stepID: String) {
+        log("onboarding_step_viewed", ["step": step, "step_id": stepID])
     }
 
     // MARK: - Core

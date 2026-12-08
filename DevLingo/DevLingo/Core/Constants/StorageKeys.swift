@@ -27,6 +27,8 @@ enum StorageKeys {
 
     // MARK: - Notifications
     static let notificationsEnabled = "notificationsEnabled"
+    /// The in-context notification primer (after the first learned phrase) was shown.
+    static let phraseNotificationsPrimerShown = "phraseNotificationsPrimerShown"
     static let dailyReminderTime = "dailyReminderTime"
 
     // MARK: - Streak Reminder
